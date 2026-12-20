@@ -1,132 +1,607 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tk" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ company.name }} — Construction Materials</title>
-    <link rel="stylesheet" href="{% static 'website/css/style.css' %}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESSE — Kafel Ýelimleri | esseharyt.com</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='24' y='2' width='31' height='31' rx='4' transform='rotate(45 24 2)' fill='%23232323'/%3E%3Cpath d='M24 9L34 19L24 29L14 19L24 9Z' fill='%238B2635'/%3E%3Cpath d='M24 19L34 29L24 39L14 29L24 19Z' fill='%231F7A5C'/%3E%3C/svg%3E">
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stoneBg: '#F2F2F0',
+            graphite: '#232323',
+            mega: '#8B2635',
+            megaDark: '#6E1D29',
+            eco: '#1F7A5C',
+            ecoDark: '#165C45',
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="{% static 'website/css/style.css' %}">
 </head>
-<body>
-    <header class="navbar">
-        <div class="container nav-inner">
-            <a href="#" class="logo">{{ company.name }}<span>.</span></a>
-            <nav class="nav-links">
-                <a href="#products">Products</a>
-                <a href="#about">About</a>
-                <a href="#contact" class="btn btn-sm">Contact Us</a>
-            </nav>
+<body class="antialiased selection:bg-mega selection:text-white">
+
+  <!-- 1. STICKY NAVIGATION HEADER -->
+  <header class="sticky top-0 z-50 bg-stoneBg/95 backdrop-blur-md border-b border-graphite/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <!-- Logo -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <svg class="w-10 h-10 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="24" y="2" width="31" height="31" rx="4" transform="rotate(45 24 2)" fill="#232323"/>
+            <path d="M24 9L34 19L24 29L14 19L24 9Z" fill="#8B2635"/>
+            <path d="M24 19L34 29L24 39L14 29L24 19Z" fill="#1F7A5C"/>
+            <rect x="21" y="21" width="6" height="6" transform="rotate(45 24 24)" fill="#F2F2F0"/>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-heading font-black text-2xl tracking-wider text-graphite leading-none">ESSE</span>
+            <span class="text-[10px] font-semibold tracking-[0.2em] text-graphite/60 uppercase mt-0.5">esseharyt.com</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-graphite/80">
+          <a href="#top" class="hover:text-mega transition-colors" data-i18n="nav_home">Baş sahypa</a>
+          <a href="#onumler" class="hover:text-mega transition-colors" data-i18n="nav_products">Önümler</a>
+          <a href="#hasaplayjy" class="hover:text-mega transition-colors" data-i18n="nav_calculator">Hasaplaýjy</a>
+          <a href="#ustunlikler" class="hover:text-mega transition-colors" data-i18n="nav_features">Üstünlikler</a>
+          <a href="#habarlasmak" class="hover:text-mega transition-colors" data-i18n="nav_contact">Habarlaşmak</a>
+        </nav>
+
+        <!-- Language Switcher, Phone CTA & Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="flex items-center bg-white border border-graphite/15 rounded-xl p-1 shadow-sm" role="group" aria-label="Language switcher">
+            <button type="button" data-lang="tk" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-graphite text-white">TK</button>
+            <button type="button" data-lang="ru" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all text-graphite/70 hover:text-graphite">RU</button>
+            <button type="button" data-lang="tr" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all text-graphite/70 hover:text-graphite">TR</button>
+            <button type="button" data-lang="en" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all text-graphite/70 hover:text-graphite">EN</button>
+          </div>
+
+          <a href="tel:+99361310131" class="hidden sm:inline-flex items-center gap-2 bg-graphite text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-mega transition-colors shadow-md shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            <span class="hidden xl:inline">+993 61 310131</span>
+          </a>
+
+          <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl bg-white border border-graphite/10 text-graphite hover:bg-graphite hover:text-white transition-colors" aria-label="Toggle menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
         </div>
-    </header>
+      </div>
 
-    <main>
-        <section class="hero">
-            <div class="container hero-content">
-                <span class="badge">Turkmenistan Construction Supply</span>
-                <h1>{{ company.tagline }}</h1>
-                <p>{{ company.description }}</p>
-                <div class="hero-actions">
-                    <a href="#products" class="btn btn-primary">View Our Products</a>
-                    <a href="#contact" class="btn btn-outline">Request a Quote</a>
-                </div>
-            </div>
-        </section>
-
-        <section id="products" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="eyebrow">Our Catalog</span>
-                    <h2>Core Construction Products</h2>
-                    <p>Focused production, strict quality control, and dependable supply.</p>
-                </div>
-
-                <div class="product-grid">
-                    {% for product in products %}
-                    <article class="product-card">
-                        <div class="product-media">
-                            {% if product.image %}
-                                <img src="{% static product.image %}" alt="{{ product.name }}">
-                            {% else %}
-                                <div class="product-placeholder">
-                                    <span>Product {{ product.code }} Image</span>
-                                </div>
-                            {% endif %}
-                        </div>
-                        <div class="product-body">
-                            <span class="product-category">{{ product.category }}</span>
-                            <h3>{{ product.name }}</h3>
-                            <p class="product-summary">{{ product.summary }}</p>
-                            <ul class="spec-list">
-                                {% for spec in product.specs %}
-                                <li>{{ spec }}</li>
-                                {% endfor %}
-                            </ul>
-                            <a href="#contact" class="card-link">Inquire about {{ product.name }} &rarr;</a>
-                        </div>
-                    </article>
-                    {% endfor %}
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="section section-muted">
-            <div class="container about-grid">
-                <div>
-                    <span class="eyebrow">Why Esse</span>
-                    <h2>Built on Quality & Direct Supply</h2>
-                    <p>
-                        We focus exclusively on two flagship construction products so every batch meets
-                        strict durability standards, arrives on schedule, and delivers clear value to
-                        contractors and developers across Turkmenistan.
-                    </p>
-                </div>
-                <div class="stats-grid">
-                    <div class="stat-box">
-                        <strong>2</strong>
-                        <span>Flagship Products</span>
-                    </div>
-                    <div class="stat-box">
-                        <strong>100%</strong>
-                        <span>Quality Checked</span>
-                    </div>
-                    <div class="stat-box">
-                        <strong>TM</strong>
-                        <span>Nationwide Delivery</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="section">
-            <div class="container contact-box">
-                <div>
-                    <span class="eyebrow">Get in Touch</span>
-                    <h2>Order or Request Pricing</h2>
-                    <p>Reach out directly for wholesale pricing, product specifications, or delivery schedules.</p>
-                </div>
-                <div class="contact-details">
-                    <div class="contact-item">
-                        <span class="label">Location</span>
-                        <strong>{{ company.location }}</strong>
-                    </div>
-                    <div class="contact-item">
-                        <span class="label">Phone</span>
-                        <a href="tel:{{ company.phone }}">{{ company.phone }}</a>
-                    </div>
-                    <div class="contact-item">
-                        <span class="label">Email</span>
-                        <a href="mailto:{{ company.email }}">{{ company.email }}</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container footer-inner">
-            <span>&copy; {% now "Y" %} {{ company.name }}. All rights reserved.</span>
-            <span>esseharyt.com</span>
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-5 pt-2 border-t border-graphite/10">
+        <div class="flex flex-col gap-2 text-sm font-semibold">
+          <a href="#top" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white transition-colors" data-i18n="nav_home">Baş sahypa</a>
+          <a href="#onumler" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white transition-colors" data-i18n="nav_products">Önümler</a>
+          <a href="#hasaplayjy" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white transition-colors" data-i18n="nav_calculator">Hasaplaýjy</a>
+          <a href="#ustunlikler" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white transition-colors" data-i18n="nav_features">Üstünlikler</a>
+          <a href="#habarlasmak" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white transition-colors" data-i18n="nav_contact">Habarlaşmak</a>
+          <a href="tel:+99361310131" class="mt-2 inline-flex items-center justify-center gap-2 bg-graphite text-white px-4 py-3 rounded-xl font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            +993 61 310131
+          </a>
         </div>
-    </footer>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section id="top" class="relative overflow-hidden diamond-bg py-16 sm:py-24 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-graphite/10 shadow-sm text-xs font-bold uppercase tracking-wider text-graphite">
+            <span class="w-2.5 h-2.5 rounded-full bg-eco"></span>
+            <span data-i18n="hero_badge">Türkmenistanda öndürilen • TDS 1448-2020</span>
+          </div>
+          <h1 id="heroTitle" class="font-heading font-black text-4xl sm:text-5xl lg:text-6xl text-graphite leading-[1.08] tracking-tight">
+            USSANYŇ SAÝLAWY — <br><span class="text-mega">BERK</span> WE <span class="text-eco">YNAMLY</span>
+          </h1>
+          <p id="heroSubtitle" class="text-lg sm:text-xl text-graphite/75 max-w-2xl leading-relaxed">
+            <strong>ESSE KAFEL ÝELIMI</strong> — uly we agyr kafel plitalary üçin <strong>MEGA</strong> hem-de gündelik abatlaýyş işleri üçin amatly <strong>ECO</strong> kafel ýelimleri (25 kg ±2%).
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#onumler" class="inline-flex items-center justify-center gap-2 bg-graphite text-white px-7 py-4 rounded-2xl font-bold text-sm sm:text-base hover:bg-mega transition-all shadow-lg hover:shadow-xl">
+              <span data-i18n="hero_cta_products">Önümleri gör</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+            <a href="#habarlasmak" class="inline-flex items-center justify-center gap-2 bg-white text-graphite border-2 border-graphite/15 px-7 py-4 rounded-2xl font-bold text-sm sm:text-base hover:border-eco hover:text-eco transition-all shadow-sm" data-i18n="hero_cta_order">
+              Sargyt et
+            </a>
+          </div>
+          <!-- Mini trust stats -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-graphite/10 max-w-lg">
+            <div>
+              <div class="font-heading font-extrabold text-2xl text-graphite">25 kg</div>
+              <div class="text-xs text-graphite/60 font-medium" data-i18n="stat_bag">Amatly gaplama (±2%)</div>
+            </div>
+            <div>
+              <div class="font-heading font-extrabold text-2xl text-mega">MEGA</div>
+              <div class="text-xs text-graphite/60 font-medium" data-i18n="stat_mega">Güýçlendirilen formula</div>
+            </div>
+            <div>
+              <div class="font-heading font-extrabold text-2xl text-eco">ECO</div>
+              <div class="text-xs text-graphite/60 font-medium" data-i18n="stat_eco">Tygşytly we ygtybarly</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase Card with Stylized 25kg Bags -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-graphite/10">
+            <div class="absolute -top-4 -right-4 bg-graphite text-white px-4 py-2 rounded-2xl text-xs font-bold tracking-wider uppercase shadow-lg">
+              TDS 1448-2020
+            </div>
+            <div class="grid grid-cols-2 gap-4 sm:gap-6 items-end">
+              <!-- Stylized ESSE MEGA Bag SVG -->
+              <div class="flex flex-col items-center">
+                <svg class="w-full max-w-[180px] drop-shadow-xl hover:-translate-y-1 transition-transform duration-300" viewBox="0 0 180 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M22 24C22 14 34 10 90 10C146 10 158 14 158 24L168 232C168 244 154 250 90 250C26 250 12 244 12 232L22 24Z" fill="#FAFAFA" stroke="#D4D4D8" stroke-width="2"/>
+                  <path d="M22 24C22 14 34 10 90 10C146 10 158 14 158 24L160 40H20L22 24Z" fill="#8B2635"/>
+                  <path d="M90 48L114 72L90 96L66 72L90 48Z" fill="#8B2635"/>
+                  <path d="M56 62L74 80L56 98L38 80L56 62Z" fill="#8B2635" fill-opacity="0.85"/>
+                  <path d="M124 62L142 80L124 98L106 80L124 62Z" fill="#8B2635" fill-opacity="0.85"/>
+                  <path d="M90 60L102 72L90 84L78 72L90 60Z" fill="#FAFAFA"/>
+                  <rect x="52" y="114" width="76" height="22" rx="6" fill="#8B2635"/>
+                  <text x="90" y="129" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="800" font-size="12" letter-spacing="1.5">MEGA</text>
+                  <text x="90" y="164" text-anchor="middle" fill="#232323" font-family="Montserrat, sans-serif" font-weight="900" font-size="30" letter-spacing="1">ESSE</text>
+                  <text id="svgBagMegaLabel" x="90" y="182" text-anchor="middle" fill="#232323" font-family="Inter, sans-serif" font-weight="700" font-size="10" letter-spacing="0.5">KAFEL ÝELIMI</text>
+                  <text x="90" y="196" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-weight="600" font-size="8.5">TDS 1448-2020</text>
+                  <rect x="13" y="218" width="154" height="22" rx="4" fill="#8B2635"/>
+                  <text x="90" y="233" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="800" font-size="13">25 KG ±2%</text>
+                </svg>
+                <span class="mt-3 text-xs font-bold uppercase tracking-wider text-mega" data-i18n="bag_mega_cap">Uly plitalar üçin</span>
+              </div>
+
+              <!-- Stylized ESSE ECO Bag SVG -->
+              <div class="flex flex-col items-center">
+                <svg class="w-full max-w-[180px] drop-shadow-xl hover:-translate-y-1 transition-transform duration-300" viewBox="0 0 180 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M22 24C22 14 34 10 90 10C146 10 158 14 158 24L168 232C168 244 154 250 90 250C26 250 12 244 12 232L22 24Z" fill="#FAFAFA" stroke="#D4D4D8" stroke-width="2"/>
+                  <path d="M22 24C22 14 34 10 90 10C146 10 158 14 158 24L160 40H20L22 24Z" fill="#1F7A5C"/>
+                  <path d="M90 48L114 72L90 96L66 72L90 48Z" fill="#1F7A5C"/>
+                  <path d="M56 62L74 80L56 98L38 80L56 62Z" fill="#1F7A5C" fill-opacity="0.85"/>
+                  <path d="M124 62L142 80L124 98L106 80L124 62Z" fill="#1F7A5C" fill-opacity="0.85"/>
+                  <path d="M90 60L102 72L90 84L78 72L90 60Z" fill="#FAFAFA"/>
+                  <rect x="52" y="114" width="76" height="22" rx="6" fill="#1F7A5C"/>
+                  <text x="90" y="129" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="800" font-size="12" letter-spacing="1.5">ECO</text>
+                  <text x="90" y="164" text-anchor="middle" fill="#232323" font-family="Montserrat, sans-serif" font-weight="900" font-size="30" letter-spacing="1">ESSE</text>
+                  <text id="svgBagEcoLabel" x="90" y="182" text-anchor="middle" fill="#232323" font-family="Inter, sans-serif" font-weight="700" font-size="10" letter-spacing="0.5">KAFEL ÝELIMI</text>
+                  <text x="90" y="196" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-weight="600" font-size="8.5">TDS 1448-2020</text>
+                  <rect x="13" y="218" width="154" height="22" rx="4" fill="#1F7A5C"/>
+                  <text x="90" y="233" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="800" font-size="13">25 KG ±2%</text>
+                </svg>
+                <span class="mt-3 text-xs font-bold uppercase tracking-wider text-eco" data-i18n="bag_eco_cap">Içki işler üçin</span>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-graphite/10 flex items-center justify-between text-xs text-graphite/60 font-medium">
+              <span data-i18n="address_val">Mary welaýaty, Türkmengala şäheri</span>
+              <span class="font-bold text-graphite" data-i18n="bag_base">Sement esasly</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PRODUCTS SECTION -->
+  <section id="onumler" class="py-20 bg-white border-y border-graphite/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-mega" data-i18n="prod_kicker">Gurluşyk çözgütleri</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-graphite mt-2" data-i18n="prod_heading">Önümlerimiz</h2>
+        <p class="text-graphite/70 mt-3 text-base" data-i18n="prod_sub">
+          Her bir gurluşyk meselesi üçin ýörite taýýarlanan sement esasly ESSE kafel ýelimleri.
+        </p>
+      </div>
+
+      <!-- Two Side-by-Side Product Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
+        <!-- ESSE MEGA Card -->
+        <div class="rounded-3xl border-2 border-mega/20 bg-stoneBg p-8 flex flex-col justify-between shadow-sm hover:shadow-xl transition-shadow relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-28 h-28 bg-mega/10 rounded-bl-full"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="inline-block bg-mega text-white text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-xl">
+                ESSE MEGA
+              </span>
+              <span class="text-xs font-bold text-graphite/60 bg-white px-3 py-1.5 rounded-xl border border-graphite/10">
+                25 kg ±2% • TDS 1448-2020
+              </span>
+            </div>
+            <h3 class="font-heading font-extrabold text-2xl text-graphite mb-3" data-i18n="mega_title">
+              Güýçlendirilen kafel ýelimi
+            </h3>
+            <p class="text-graphite/75 text-sm sm:text-base leading-relaxed mb-6" data-i18n="mega_desc">
+              Agyr we uly ölçegli kafel plitalary, keramogranit üçin ýokary ýelmeşme güýjüne eýe. Içki hem-de daşky işlerde ynamly ulanylýar.
+            </p>
+            <ul class="space-y-3 text-sm font-medium text-graphite/85 mb-8">
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-mega/15 text-mega flex items-center justify-center shrink-0">✓</span>
+                <span data-i18n="mega_b1">Uly ölçegli we agyr plitalar üçin</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-mega/15 text-mega flex items-center justify-center shrink-0">✓</span>
+                <span data-i18n="mega_b2">Keramogranit we tebigy daşlar bilen sazlaşýar</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-mega/15 text-mega flex items-center justify-center shrink-0">✓</span>
+                <span data-i18n="mega_b3">Içki we daşky işler (suwa we çyglylyga çydamly)</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#habarlasmak" onclick="selectProduct('ESSE MEGA (25 kg)')" class="inline-flex items-center justify-center gap-2 bg-mega text-white px-6 py-3.5 rounded-2xl font-bold text-sm hover:bg-megaDark transition-colors w-full sm:w-auto" data-i18n="mega_cta">
+            ESSE MEGA sargyt et
+          </a>
+        </div>
+
+        <!-- ESSE ECO Card -->
+        <div class="rounded-3xl border-2 border-eco/20 bg-stoneBg p-8 flex flex-col justify-between shadow-sm hover:shadow-xl transition-shadow relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-28 h-28 bg-eco/10 rounded-bl-full"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="inline-block bg-eco text-white text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-xl">
+                ESSE ECO
+              </span>
+              <span class="text-xs font-bold text-graphite/60 bg-white px-3 py-1.5 rounded-xl border border-graphite/10">
+                25 kg ±2% • TDS 1448-2020
+              </span>
+            </div>
+            <h3 class="font-heading font-extrabold text-2xl text-graphite mb-3" data-i18n="eco_title">
+              Amatly kafel ýelimi
+            </h3>
+            <p class="text-graphite/75 text-sm sm:text-base leading-relaxed mb-6" data-i18n="eco_desc">
+              Adaty keramiki kafel plitalaryny ýelmemek üçin niýetlenen tygşytly we ýeňil ulanylýan kafel ýelimi. Içki diwar we pol işleri üçin iň amatly saýlaw.
+            </p>
+            <ul class="space-y-3 text-sm font-medium text-graphite/85 mb-8">
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-eco/15 text-eco flex items-center justify-center shrink-0">✓</span>
+                <span data-i18n="eco_b1">Standart keramiki kafel plitalary üçin</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-eco/15 text-eco flex items-center justify-center shrink-0">✓</span>
+                <span data-i18n="eco_b2">Tygşytly sarp ediliş we ýeňil garylyş</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-eco/15 text-eco flex items-center justify-center shrink-0">✓</span>
+                <span data-i18n="eco_b3">Içki diwar we pol abatlaýyş işleri üçin</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#habarlasmak" onclick="selectProduct('ESSE ECO (25 kg)')" class="inline-flex items-center justify-center gap-2 bg-eco text-white px-6 py-3.5 rounded-2xl font-bold text-sm hover:bg-ecoDark transition-colors w-full sm:w-auto" data-i18n="eco_cta">
+            ESSE ECO sargyt et
+          </a>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="bg-stoneBg rounded-3xl p-6 sm:p-8 border border-graphite/10">
+        <h3 class="font-heading font-bold text-xl text-graphite mb-6 text-center" data-i18n="cmp_heading">Önümleriň deňeşdirmesi</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[520px]">
+            <thead>
+              <tr class="border-b-2 border-graphite/15 text-xs uppercase tracking-wider text-graphite/60">
+                <th class="py-3 px-4 font-bold" data-i18n="cmp_col_feature">Aýratynlyk</th>
+                <th class="py-3 px-4 font-extrabold text-mega">ESSE MEGA</th>
+                <th class="py-3 px-4 font-extrabold text-eco">ESSE ECO</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-graphite/10 text-sm">
+              <tr>
+                <td class="py-4 px-4 font-semibold text-graphite" data-i18n="cmp_r1_k">Standart</td>
+                <td class="py-4 px-4">TDS 1448-2020</td>
+                <td class="py-4 px-4">TDS 1448-2020</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-semibold text-graphite" data-i18n="cmp_r2_k">Gaplama agramy</td>
+                <td class="py-4 px-4">25 kg ±2%</td>
+                <td class="py-4 px-4">25 kg ±2%</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-semibold text-graphite" data-i18n="cmp_r3_k">Ulanylýan ýeri</td>
+                <td class="py-4 px-4" data-i18n="cmp_r3_m">Içki we daşky işler</td>
+                <td class="py-4 px-4" data-i18n="cmp_r3_e">Içki işler</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-semibold text-graphite" data-i18n="cmp_r4_k">Plita görnüşi</td>
+                <td class="py-4 px-4" data-i18n="cmp_r4_m">Agyr, uly ölçegli, keramogranit</td>
+                <td class="py-4 px-4" data-i18n="cmp_r4_e">Adaty keramiki kafel</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-semibold text-graphite" data-i18n="cmp_r5_k">Esasy artykmaçlygy</td>
+                <td class="py-4 px-4" data-i18n="cmp_r5_m">Ýokary berklik we çydamlylyk</td>
+                <td class="py-4 px-4" data-i18n="cmp_r5_e">Tygşytly we oňaýly işlemek</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE TILE ADHESIVE CALCULATOR -->
+  <section id="hasaplayjy" class="py-20 bg-graphite text-white diamond-bg-dark">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400" data-i18n="calc_kicker">Tiz hasaplama</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl mt-2" data-i18n="calc_heading">Ýelim hasaplaýjy</h2>
+        <p class="text-white/70 mt-3 text-base" data-i18n="calc_sub">
+          Meýdany (m²) we plita ölçegini saýlap, näçe kilogram we näçe halta (25 kg) ýelim gerekdigini derrew biliň.
+        </p>
+      </div>
+
+      <div class="bg-white/5 backdrop-blur-sm border border-white/15 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Inputs -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <label for="calcArea" class="block text-sm font-semibold text-white/90 mb-2" data-i18n="calc_area_lbl">Meýdan (m²)</label>
+              <input type="number" id="calcArea" min="1" step="0.5" value="25" class="w-full px-4 py-3.5 rounded-2xl bg-white text-graphite font-bold text-lg focus:outline-none focus:ring-4 focus:ring-eco/40">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-white/90 mb-2" data-i18n="calc_prod_lbl">Önüm görnüşi</label>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" id="btnCalcMega" class="calc-prod-btn py-3.5 px-4 rounded-2xl font-bold text-sm border-2 border-mega bg-mega text-white transition-all">
+                  ESSE MEGA
+                </button>
+                <button type="button" id="btnCalcEco" class="calc-prod-btn py-3.5 px-4 rounded-2xl font-bold text-sm border-2 border-white/20 bg-white/5 text-white hover:border-eco transition-all">
+                  ESSE ECO
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="calcLayer" class="block text-sm font-semibold text-white/90 mb-2" data-i18n="calc_layer_lbl">Plita ölçegi / gatlak galyňlygy</label>
+              <select id="calcLayer" class="w-full px-4 py-3.5 rounded-2xl bg-white text-graphite font-semibold text-sm sm:text-base focus:outline-none focus:ring-4 focus:ring-eco/40">
+                <option value="3.5" data-i18n="opt_s">Kiçi kafel (20×20 sm — ~3.5 kg/m²)</option>
+                <option value="4.5" selected data-i18n="opt_m">Orta kafel (30×30 / 30×60 sm — ~4.5 kg/m²)</option>
+                <option value="6.0" data-i18n="opt_l">Uly kafel / keramogranit (60×60 sm — ~6.0 kg/m²)</option>
+                <option value="7.5" data-i18n="opt_xl">Gaty uly plita / galyň gatlak (~7.5 kg/m²)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Results Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white text-graphite rounded-3xl p-6 sm:p-8 shadow-xl">
+              <div class="text-xs font-bold uppercase tracking-wider text-graphite/50 mb-4" data-i18n="calc_res_title">Takmynan gerek boljak mukdar</div>
+              <div class="space-y-5">
+                <div class="flex items-baseline justify-between border-b border-graphite/10 pb-4">
+                  <span class="text-sm font-semibold text-graphite/70" data-i18n="calc_res_kg_lbl">Jemi agramy</span>
+                  <span class="font-heading font-black text-3xl text-graphite"><span id="resKg">112.5</span> <span class="text-base font-bold">kg</span></span>
+                </div>
+                <div class="flex items-baseline justify-between border-b border-graphite/10 pb-4">
+                  <span class="text-sm font-semibold text-graphite/70" data-i18n="calc_res_bags_lbl">Halta sany (25 kg)</span>
+                  <span id="resBagsWrap" class="font-heading font-black text-4xl text-mega"><span id="resBags">5</span> <span class="text-base font-bold" data-i18n="calc_unit_bag">halta</span></span>
+                </div>
+                <div class="text-xs text-graphite/60 leading-relaxed" data-i18n="calc_note">
+                  * Hasaplama tekiz üstüň şertlerine görä takmynan görkezilen. 10% ätiýaçlyk goşmak maslahat berilýär.
+                </div>
+                <a href="#habarlasmak" onclick="prefillOrderFromCalc()" class="block text-center bg-graphite text-white py-3.5 rounded-2xl font-bold text-sm hover:bg-mega transition-colors" data-i18n="calc_cta">
+                  Bu mukdary sargyt et
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WHY CHOOSE ESSE -->
+  <section id="ustunlikler" class="py-20 bg-stoneBg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-eco" data-i18n="feat_kicker">Artykmaçlyklarymyz</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-graphite mt-2" data-i18n="feat_heading">Näme üçin ESSE?</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-3xl p-7 border border-graphite/10 shadow-sm hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-mega/10 text-mega flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-graphite mb-2" data-i18n="f1_t">TDS 1448-2020 standarty</h3>
+          <p class="text-sm text-graphite/70 leading-relaxed" data-i18n="f1_d">Ähli önümler döwlet standartlaryna doly laýyklykda, berk hil gözegçiliginde öndürilýär.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 border border-graphite/10 shadow-sm hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-eco/10 text-eco flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-graphite mb-2" data-i18n="f2_t">Ýokary berklik we çydamlylyk</h3>
+          <p class="text-sm text-graphite/70 leading-relaxed" data-i18n="f2_d">Wagt geçmegi bilen gopmaýan, çyglylyga we temperatura üýtgemelerine çydamly berk ýelmeşme.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 border border-graphite/10 shadow-sm hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-mega/10 text-mega flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-graphite mb-2" data-i18n="f3_t">Oňaýly işlemek</h3>
+          <p class="text-sm text-graphite/70 leading-relaxed" data-i18n="f3_d">Ýeňil garylýar, şpatel bilen tekiz ýaýylýar we ussa üçin işi has çalt hem-de rahat edýär.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 border border-graphite/10 shadow-sm hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-eco/10 text-eco flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-graphite mb-2" data-i18n="f4_t">25 kg amatly gaplama</h3>
+          <p class="text-sm text-graphite/70 leading-relaxed" data-i18n="f4_d">Daşamak, saklamak we takyk ölçemek üçin berk hem-de ygtybarly 25 kg (±2%) haltalar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONTACT & ORDER SECTION -->
+  <section id="habarlasmak" class="py-20 bg-white border-t border-graphite/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Contact Info -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-mega" data-i18n="cnt_kicker">Biz bilen habarlaşyň</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-graphite" data-i18n="cnt_heading">Habarlaşmak we Sargyt</h2>
+          <p class="text-graphite/70 text-base leading-relaxed" data-i18n="cnt_sub">
+            Lomaý we bölek sargytlar üçin bize jaň ediň ýa-da aşakdaky formany dolduryň. Hünärmenlerimiz size tiz jogap bererler.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-stoneBg border border-graphite/10">
+              <div class="w-10 h-10 rounded-xl bg-graphite text-white flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-graphite/50" data-i18n="cnt_addr_lbl">Salgymyz</div>
+                <div class="font-semibold text-graphite mt-0.5" data-i18n="address_val">Mary welaýaty, Türkmengala şäheri</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-stoneBg border border-graphite/10">
+              <div class="w-10 h-10 rounded-xl bg-mega text-white flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-graphite/50" data-i18n="cnt_phone_lbl">Telefon belgimiz</div>
+                <a href="tel:+99361310131" class="font-bold text-graphite hover:text-mega transition-colors mt-0.5 block">+993 61 310131</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-stoneBg border border-graphite/10">
+              <div class="w-10 h-10 rounded-xl bg-eco text-white flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-graphite/50" data-i18n="cnt_web_lbl">Web-saýt</div>
+                <div class="font-semibold text-graphite mt-0.5">esseharyt.com</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order / Inquiry Form -->
+        <div class="lg:col-span-7">
+          <form id="orderForm" class="bg-stoneBg rounded-3xl p-6 sm:p-10 border border-graphite/10 shadow-sm space-y-5">
+            {% csrf_token %}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="fName" class="block text-sm font-semibold text-graphite mb-1.5" data-i18n="form_name_lbl">Adyňyz</label>
+                <input type="text" id="fName" name="name" required data-i18n-placeholder="form_name_ph" placeholder="Mysal: Aman Berdiýew" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-graphite/15 text-graphite focus:outline-none focus:ring-2 focus:ring-mega">
+              </div>
+              <div>
+                <label for="fPhone" class="block text-sm font-semibold text-graphite mb-1.5" data-i18n="form_phone_lbl">Telefon belgiňiz</label>
+                <input type="tel" id="fPhone" name="phone" required placeholder="+993 6X XX XX XX" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-graphite/15 text-graphite focus:outline-none focus:ring-2 focus:ring-mega">
+              </div>
+            </div>
+
+            <div>
+              <label for="fProduct" class="block text-sm font-semibold text-graphite mb-1.5" data-i18n="form_prod_lbl">Önüm görnüşi</label>
+              <select id="fProduct" name="product" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-graphite/15 text-graphite font-medium focus:outline-none focus:ring-2 focus:ring-mega">
+                <option value="ESSE MEGA (25 kg)">ESSE MEGA (25 kg)</option>
+                <option value="ESSE ECO (25 kg)">ESSE ECO (25 kg)</option>
+                <option value="ESSE MEGA & ECO" data-i18n="form_opt_both">ESSE MEGA we ECO (Lomaý)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="fMessage" class="block text-sm font-semibold text-graphite mb-1.5" data-i18n="form_msg_lbl">Habar</label>
+              <textarea id="fMessage" name="message" rows="4" data-i18n-placeholder="form_msg_ph" placeholder="Gerekli mukdaryňyzy ýa-da soragyňyzy ýazyň..." class="w-full px-4 py-3.5 rounded-2xl bg-white border border-graphite/15 text-graphite focus:outline-none focus:ring-2 focus:ring-mega resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-graphite text-white py-4 rounded-2xl font-bold text-base hover:bg-mega transition-colors shadow-md" data-i18n="form_submit">
+              Sargydy ugrat
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="bg-graphite text-white py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center pb-8 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="24" y="2" width="31" height="31" rx="4" transform="rotate(45 24 2)" fill="#F2F2F0"/>
+            <path d="M24 9L34 19L24 29L14 19L24 9Z" fill="#8B2635"/>
+            <path d="M24 19L34 29L24 39L14 29L24 19Z" fill="#1F7A5C"/>
+            <rect x="21" y="21" width="6" height="6" transform="rotate(45 24 24)" fill="#232323"/>
+          </svg>
+          <div>
+            <div class="font-heading font-black text-xl tracking-wider leading-none">ESSE</div>
+            <div class="text-[11px] text-white/60 tracking-widest mt-1">esseharyt.com</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-start md:justify-center gap-6 text-sm text-white/75 font-medium">
+          <a href="#top" class="hover:text-white transition-colors" data-i18n="nav_home">Baş sahypa</a>
+          <a href="#onumler" class="hover:text-white transition-colors" data-i18n="nav_products">Önümler</a>
+          <a href="#hasaplayjy" class="hover:text-white transition-colors" data-i18n="nav_calculator">Hasaplaýjy</a>
+          <a href="#ustunlikler" class="hover:text-white transition-colors" data-i18n="nav_features">Üstünlikler</a>
+          <a href="#habarlasmak" class="hover:text-white transition-colors" data-i18n="nav_contact">Habarlaşmak</a>
+        </div>
+
+        <div class="md:text-right text-sm text-white/75 space-y-1">
+          <div data-i18n="address_val">Mary welaýaty, Türkmengala şäheri</div>
+          <a href="tel:+99361310131" class="font-bold text-white hover:text-emerald-400 transition-colors">+993 61 310131</a>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs text-white/50" data-i18n="footer_copy">
+        © 2026 ESSE (esseharyt.com). Ähli hukuklar goralan.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Confirmation Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-eco text-white px-6 py-4 rounded-2xl shadow-2xl border border-white/20 flex items-start gap-3">
+    <svg class="w-6 h-6 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+    </svg>
+    <div>
+      <div class="font-heading font-bold text-sm" data-i18n="toast_title">Sargydyňyz kabul edildi!</div>
+      <div class="text-xs text-white/90 mt-1" data-i18n="toast_desc">Sag boluň! Biz ýakyn wagtda size jaň ederis.</div>
+    </div>
+  </div>
+
+  <script src="{% static 'website/js/main.js' %}"></script>
 </body>
 </html>
