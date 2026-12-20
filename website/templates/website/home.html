@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ company.name }} — Construction Materials</title>
+    <link rel="stylesheet" href="{% static 'website/css/style.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="logo">{{ company.name }}<span>.</span></a>
+            <nav class="nav-links">
+                <a href="#products">Products</a>
+                <a href="#about">About</a>
+                <a href="#contact" class="btn btn-sm">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-content">
+                <span class="badge">Turkmenistan Construction Supply</span>
+                <h1>{{ company.tagline }}</h1>
+                <p>{{ company.description }}</p>
+                <div class="hero-actions">
+                    <a href="#products" class="btn btn-primary">View Our Products</a>
+                    <a href="#contact" class="btn btn-outline">Request a Quote</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Our Catalog</span>
+                    <h2>Core Construction Products</h2>
+                    <p>Focused production, strict quality control, and dependable supply.</p>
+                </div>
+
+                <div class="product-grid">
+                    {% for product in products %}
+                    <article class="product-card">
+                        <div class="product-media">
+                            {% if product.image %}
+                                <img src="{% static product.image %}" alt="{{ product.name }}">
+                            {% else %}
+                                <div class="product-placeholder">
+                                    <span>Product {{ product.code }} Image</span>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="product-body">
+                            <span class="product-category">{{ product.category }}</span>
+                            <h3>{{ product.name }}</h3>
+                            <p class="product-summary">{{ product.summary }}</p>
+                            <ul class="spec-list">
+                                {% for spec in product.specs %}
+                                <li>{{ spec }}</li>
+                                {% endfor %}
+                            </ul>
+                            <a href="#contact" class="card-link">Inquire about {{ product.name }} &rarr;</a>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section section-muted">
+            <div class="container about-grid">
+                <div>
+                    <span class="eyebrow">Why Esse</span>
+                    <h2>Built on Quality & Direct Supply</h2>
+                    <p>
+                        We focus exclusively on two flagship construction products so every batch meets
+                        strict durability standards, arrives on schedule, and delivers clear value to
+                        contractors and developers across Turkmenistan.
+                    </p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <strong>2</strong>
+                        <span>Flagship Products</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>100%</strong>
+                        <span>Quality Checked</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>TM</strong>
+                        <span>Nationwide Delivery</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container contact-box">
+                <div>
+                    <span class="eyebrow">Get in Touch</span>
+                    <h2>Order or Request Pricing</h2>
+                    <p>Reach out directly for wholesale pricing, product specifications, or delivery schedules.</p>
+                </div>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span class="label">Location</span>
+                        <strong>{{ company.location }}</strong>
+                    </div>
+                    <div class="contact-item">
+                        <span class="label">Phone</span>
+                        <a href="tel:{{ company.phone }}">{{ company.phone }}</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="label">Email</span>
+                        <a href="mailto:{{ company.email }}">{{ company.email }}</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>&copy; {% now "Y" %} {{ company.name }}. All rights reserved.</span>
+            <span>esseharyt.com</span>
+        </div>
+    </footer>
+</body>
+</html>
